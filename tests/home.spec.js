@@ -33,7 +33,8 @@ const { test, expect } = require('@playwright/test');
 const { HomePage } = require('../pages/home.page');
 const { BusPage } = require('../pages/bus.page');
 
-const data = require('../node_modules/data/testData.json');
+const data = require('../data/testData.json');
+
 
 let home;
 let bus;
