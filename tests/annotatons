@@ -1,0 +1,86 @@
+
+
+// TO SKIP PARTICULAR TEST
+test.skip('Skip this test', async ({ page }) => {
+  // test code
+});
+
+test.skip(process.env.NODE_ENV === 'prod', 'Skip in production');
+
+
+
+
+
+// TO RUN ONLY TEST
+test.only('Run only this test', async ({ page }) => {
+});
+
+
+
+
+
+
+
+// TEST DESCRIBE
+test.describe.skip()
+👉 What it does
+Skips all tests inside a block
+✅ Example
+test.describe.skip('Skip this group', () => {
+  test('Test1', async () => {});
+  test('Test2', async () => {});
+
+});
+✅ When to use
+Entire feature/module is broken
+Environment dependency missing
+
+
+
+
+
+
+
+// test.fixme()
+👉 What it does
+Marks test as expected failure / not implemented
+Test is skipped but reported differently than skip
+✅ Example
+JavaScript
+test.fixme('Known bug in login feature', async ({ page }) => {});
+//Show more lines
+✅ When to use
+Known bug exists
+Feature not developed yet
+Documenting incomplete tests
+
+✔ Better than skip because its tracked
+
+
+
+
+
+
+//test.slow()
+👉 What it does
+Increases timeout to 3× default
+✅ Example
+JavaScript
+test('Slow API test', async ({ page }) => {  
+    test.slow();  
+    await page.waitForTimeout(5000);
+});
+Show more lines
+✅ When to use
+API responses are slow
+Heavy UI actions
+Large data processing
+
+
+
+
+//TAGGING IN A TEST
+test('Login test @smoke', async ({ page }) => {
+  // test code
+});
+npx playwright test -g "@regression | @smoke"
